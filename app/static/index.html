@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escolas à beira d'água · SBDG</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside id="painel">
+    <header>
+      <h1>Escolas à beira d'água</h1>
+      <p class="sub">Sistema de banco de dados geográficos · região de João Monlevade (MG)</p>
+    </header>
+
+    <nav class="abas">
+      <button data-aba="explorar" class="ativa">Explorar</button>
+      <button data-aba="estatisticas">Estatísticas</button>
+      <button data-aba="cadastro">Cadastrar escola</button>
+    </nav>
+
+    <!-- ===================== EXPLORAR ===================== -->
+    <section id="aba-explorar" class="aba ativa">
+      <label class="campo">Município
+        <select id="f-mun"><option value="">Todos os 5 municípios</option></select>
+      </label>
+
+      <label class="campo">Distância máxima até a água: <b id="f-dist-txt">sem limite</b>
+        <input type="range" id="f-dist" min="0" max="2000" step="50" value="2000">
+      </label>
+
+      <label class="campo">Buscar escola pelo nome
+        <input type="search" id="f-busca" placeholder="ex.: Estadual, Jacuí, CEMEI…">
+      </label>
+
+      <fieldset class="camadas">
+        <legend>Camadas</legend>
+        <label><input type="checkbox" id="c-setores" checked> Setores censitários</label>
+        <label><input type="checkbox" id="c-rios" checked> Rios e córregos</label>
+        <label><input type="checkbox" id="c-faixa"> Faixa de proximidade de
+          <select id="c-faixa-d"><option>100</option><option>250</option><option selected>500</option></select> m</label>
+        <label><input type="checkbox" id="c-escolas" checked> Escolas</label>
+      </fieldset>
+
+      <div class="ferramentas">
+        <button id="b-raio" class="secundario" title="Clique no mapa para listar escolas e rios no raio">
+          ◎ Busca por raio</button>
+        <select id="b-raio-r"><option value="500">500 m</option><option value="1000" selected>1 km</option>
+          <option value="2000">2 km</option><option value="5000">5 km</option></select>
+      </div>
+
+      <p id="contagem" class="contagem"></p>
+      <ol id="lista" class="lista"></ol>
+    </section>
+
+    <!-- ===================== ESTATÍSTICAS ===================== -->
+    <section id="aba-estatisticas" class="aba">
+      <div id="est-cards" class="cards"></div>
+      <h3>Escolas por faixa de distância</h3>
+      <div id="est-barras" class="barras"></div>
+      <h3>Por município</h3>
+      <table id="est-tabela" class="tabela"></table>
+      <p class="nota">Distâncias geodésicas calculadas no PostGIS (<code>ST_Distance</code> em <code>geography</code>)
+        entre cada escola e o trecho de curso d'água mais próximo. Rede de drenagem: extensão dos trechos
+        recortados pelo limite do município.</p>
+    </section>
+
+    <!-- ===================== CADASTRO ===================== -->
+    <section id="aba-cadastro" class="aba">
+      <p class="dica" id="cad-dica">Clique no mapa para marcar a localização da escola. O banco descobre
+        sozinho o município e o setor censitário (gatilho com <code>ST_Within</code>).</p>
+      <form id="form-escola">
+        <input type="hidden" id="e-id">
+        <label class="campo">Nome *<input id="e-nome" required maxlength="200"></label>
+        <label class="campo">Código INEP<input id="e-inep" maxlength="20"></label>
+        <label class="campo">Logradouro<input id="e-logradouro" maxlength="200"></label>
+        <label class="campo">Bairro<input id="e-bairro" maxlength="150"></label>
+        <label class="campo">Dependência administrativa<select id="e-dep"></select></label>
+        <div class="linha2">
+          <label class="campo">Latitude<input id="e-lat" type="number" step="any" required></label>
+          <label class="campo">Longitude<input id="e-lon" type="number" step="any" required></label>
+        </div>
+        <div class="botoes">
+          <button type="submit" id="e-salvar">Salvar escola</button>
+          <button type="button" id="e-cancelar" class="secundario">Limpar</button>
+        </div>
+        <p id="e-msg" class="msg"></p>
+      </form>
+    </section>
+
+    <footer>Dados: IBGE (Setores Censitários 2022) · © OpenStreetMap contributors (ODbL), coleta 17/11/2026.
+      CSI803 · UFOP</footer>
+  </aside>
+
+  <main id="mapa"></main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+LICENÇAS DESTE REPOSITÓRIO
+
+1. DADOS DERIVADOS DO OPENSTREETMAP (tabelas escola e curso_dagua)
+   © OpenStreetMap contributors.
+   Licença: Open Database License (ODbL) 1.0
+   https://opendatacommons.org/licenses/odbl/1-0/
+   Atribuição: https://www.openstreetmap.org/copyright
+   A ODbL exige atribuição e o compartilhamento de bases derivadas pela mesma licença.
+
+2. DADOS DO IBGE (tabela setor_censitario e coluna de municípios)
+   Fonte: IBGE, Malha de Setores Censitários, Censo Demográfico 2022.
+   Dados abertos do IBGE, com atribuição à fonte.
+   https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/26565-malhasde-setores-censitarios-divisoes-intramunicipais.html
+   Dados públicos abertos do IBGE (Lei nº 12.527/2011, Lei de Acesso à Informação). Uso com citação da fonte: IBGE.
+
+3. CÓDIGO (pastas app/ e scripts/ e arquivos .sql)
+   MIT License
+
+   Copyright (c) 2026 Vitor Angelo dos Santos
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.

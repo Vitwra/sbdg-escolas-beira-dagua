@@ -1,0 +1,9 @@
+# Senhas e variaveis locais
+.env
+
+# Temporarios do Python
+__pycache__/
+*.pyc
+
+# PDF gerado (entregue pelo Moodle)
+saida/
